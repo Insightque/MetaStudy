@@ -82,12 +82,12 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen space-gradient relative overflow-hidden flex flex-col p-4 md:p-8">
+    <div className="min-h-screen space-gradient relative overflow-hidden flex flex-col p-4 lg:p-8">
       {stars.map(star => (
         <div key={star.id} className="star" style={{ top: star.top, left: star.left, width: star.size, height: star.size, '--duration': star.duration } as any} />
       ))}
 
-      <header className="relative z-50 flex justify-between items-center mb-4 md:mb-8">
+      <header className="relative z-50 flex justify-between items-center mb-4 lg:mb-6 shrink-0">
         <div className="flex items-center gap-2 md:gap-3 cursor-pointer" onClick={() => setPhase(AppPhase.LOBBY)}>
           <div className="w-10 h-10 md:w-12 md:h-12 bg-cyan-500 rounded-full flex items-center justify-center neon-border">
             <i className="fas fa-rocket text-white text-sm md:text-base"></i>
@@ -105,9 +105,9 @@ const App: React.FC = () => {
         </div>
       </header>
 
-      <main className="flex-grow flex flex-col items-center justify-center relative z-10 w-full max-w-7xl mx-auto">
+      <main className="flex-grow flex flex-col items-center justify-center relative z-10 w-full max-w-7xl mx-auto overflow-hidden">
         {phase === AppPhase.LOBBY && (
-          <div className="w-full">
+          <div className="w-full h-full overflow-y-auto no-scrollbar py-4">
             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center mb-8 md:mb-12">
               <div className="text-center md:text-left flex-1">
                 <img src="https://api.dicebear.com/7.x/bottts/svg?seed=captainq" alt="Captain Q" className="w-24 h-24 md:w-32 md:h-32 mx-auto md:mx-0 rounded-full neon-border border-4 border-cyan-400 mb-4 bg-slate-800" />
@@ -150,7 +150,7 @@ const App: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex justify-center gap-3 md:gap-4">
+            <div className="flex justify-center gap-3 md:gap-4 pb-8">
               {badges.map(badge => (
                 <div key={badge.id} className={`w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center border-2 transition-all ${badge.unlocked ? 'bg-yellow-500/20 border-yellow-500 text-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.4)]' : 'bg-slate-800/50 border-slate-700 text-slate-600 grayscale'}`} title={badge.description}>
                   <i className={`fas ${badge.icon} text-lg md:text-2xl`}></i>
