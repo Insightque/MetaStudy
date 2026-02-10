@@ -1,0 +1,7 @@
+{
+  "name": "MindCaptain",
+  "description": "A meta-learning application for elementary students based on Zimmerman's Self-Regulated Learning model, featuring a Socratic AI tutor 'Captain Q'.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
